@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard – FocusFlow AI</title>
+  <link rel="stylesheet" href="assets/styles/variables.css" />
+  <link rel="stylesheet" href="assets/styles/base.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <div class="orb orb-purple" style="top:-100px; left:-100px;"></div>
+  <div class="orb orb-blue"   style="bottom:-80px; right:-80px;"></div>
+
+  <!-- ══════════════════════════════════ -->
+  <!--  APP SHELL                        -->
+  <!-- ══════════════════════════════════ -->
+  <div class="app-shell">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="logo-label">FocusFlow<span class="text-accent"> AI</span></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link active" id="link-dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="5" rx="1.5"/>
+            <rect x="14" y="12" width="7" height="9" rx="1.5"/>
+            <rect x="3" y="16" width="7" height="5" rx="1.5"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="analytics.html" class="sidebar-link" id="link-analytics">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6"  y1="20" x2="6"  y2="14"/>
+          </svg>
+          Analytics
+        </a>
+        <a href="settings.html" class="sidebar-link" id="link-settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Settings
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-profile">
+          <div class="avatar avatar-online">AK</div>
+          <div class="sidebar-profile-info">
+            <div style="font-size:var(--text-sm);font-weight:var(--weight-semibold)">Alex Kim</div>
+            <div style="font-size:var(--text-xs);color:var(--text-tertiary)">Pro Student</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main Content ── -->
+    <main class="main-content">
+
+      <!-- Page Header -->
+      <div class="page-header animate-fade-in-up">
+        <div>
+          <h1 class="page-title">Dashboard</h1>
+          <p class="page-subtitle">Monday, 23 June 2026 · Week 25</p>
+        </div>
+        <div class="flex gap-3 items-center">
+          <button class="btn btn-secondary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            This Week
+          </button>
+          <button class="btn btn-primary btn-sm" id="new-session-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+            New Session
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Stat Row ── -->
+      <div class="stats-grid animate-fade-in-up delay-1">
+        <div class="stat-float-card glass-card">
+          <div class="stat-float-icon" style="background:var(--color-purple-dim);color:var(--color-purple-light);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div class="stat-float-content">
+            <div class="stat-float-value">24h 30m</div>
+            <div class="stat-float-label">Total Focus Time</div>
+          </div>
+          <div class="stat-float-trend positive">+18%</div>
+        </div>
+        <div class="stat-float-card glass-card">
+          <div class="stat-float-icon" style="background:var(--color-success-dim);color:var(--color-success);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div class="stat-float-content">
+            <div class="stat-float-value">92%</div>
+            <div class="stat-float-label">Focus Score</div>
+          </div>
+          <div class="stat-float-trend positive">+5%</div>
+        </div>
+        <div class="stat-float-card glass-card">
+          <div class="stat-float-icon" style="background:var(--color-warning-dim);color:var(--color-warning);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div class="stat-float-content">
+            <div class="stat-float-value">12 Days</div>
+            <div class="stat-float-label">Current Streak</div>
+          </div>
+          <div class="stat-float-trend positive">Best!</div>
+        </div>
+        <div class="stat-float-card glass-card">
+          <div class="stat-float-icon" style="background:var(--color-danger-dim);color:var(--color-danger);">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div class="stat-float-content">
+            <div class="stat-float-value">3</div>
+            <div class="stat-float-label">Sites Blocked</div>
+          </div>
+          <div class="stat-float-trend negative">Active</div>
+        </div>
+      </div>
+
+      <div class="content-grid">
+
+        <!-- ── Left Column ── -->
+        <div class="col-left">
+
+          <!-- Today's Focus -->
+          <div class="section animate-fade-in-up delay-2">
+            <div class="section-title">Today's Sessions</div>
+            <div class="sessions-list">
+
+              <div class="session-item glass-card completed">
+                <div class="session-dot"></div>
+                <div class="session-info">
+                  <div class="session-name">Mathematics – Calculus</div>
+                  <div class="session-meta">9:00 AM · 25 min · Deep Focus</div>
+                </div>
+                <div class="session-score">
+                  <span class="badge badge-success">98%</span>
+                </div>
+              </div>
+
+              <div class="session-item glass-card completed">
+                <div class="session-dot"></div>
+                <div class="session-info">
+                  <div class="session-name">Physics – Electrostatics</div>
+                  <div class="session-meta">10:00 AM · 50 min · Flow State</div>
+                </div>
+                <div class="session-score">
+                  <span class="badge badge-success">95%</span>
+                </div>
+              </div>
+
+              <div class="session-item glass-card active-session">
+                <div class="session-dot pulsing"></div>
+                <div class="session-info">
+                  <div class="session-name">CS301 – Algorithms</div>
+                  <div class="session-meta">In progress · 1h 15m elapsed</div>
+                </div>
+                <div class="session-score">
+                  <span class="badge badge-warning">Live</span>
+                </div>
+              </div>
+
+              <div class="session-item glass-card upcoming">
+                <div class="session-dot dim"></div>
+                <div class="session-info">
+                  <div class="session-name">Chemistry – Organic</div>
+                  <div class="session-meta">3:00 PM · Scheduled · 45 min</div>
+                </div>
+                <div class="session-score">
+                  <span class="badge" style="background:rgba(255,255,255,0.06);color:var(--text-tertiary);">Soon</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Weekly Heatmap -->
+          <div class="section animate-fade-in-up delay-3">
+            <div class="section-title">Activity Heatmap – This Month</div>
+            <div class="glass-card heatmap-card">
+              <div class="heatmap-grid" id="heatmap-grid">
+                <!-- Rendered by JS -->
+              </div>
+              <div class="heatmap-legend">
+                <span style="color:var(--text-tertiary);font-size:var(--text-xs);">Less</span>
+                <div class="heatmap-legend-cells">
+                  <div class="heatmap-cell" data-level="0"></div>
+                  <div class="heatmap-cell" data-level="1"></div>
+                  <div class="heatmap-cell" data-level="2"></div>
+                  <div class="heatmap-cell" data-level="3"></div>
+                  <div class="heatmap-cell" data-level="4"></div>
+                </div>
+                <span style="color:var(--text-tertiary);font-size:var(--text-xs);">More</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ── Right Column ── -->
+        <div class="col-right">
+
+          <!-- Goals -->
+          <div class="section animate-fade-in-up delay-2">
+            <div class="section-title flex justify-between items-center" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-3)">
+              <span>Active Goals</span>
+              <button class="btn btn-ghost btn-sm" style="font-size:10px;padding:4px 8px;">+ Add Goal</button>
+            </div>
+            <div class="goals-list">
+
+              <div class="goal-card glass-card">
+                <div class="goal-card-header">
+                  <div class="goal-card-icon">📚</div>
+                  <div class="goal-card-info">
+                    <div class="goal-card-name">Study 5h Daily</div>
+                    <div class="goal-card-sub">3h 15m done today</div>
+                  </div>
+                  <div class="goal-card-pct text-accent">65%</div>
+                </div>
+                <div class="progress-bar" style="margin-top:var(--space-2)">
+                  <div class="progress-bar-fill" style="width:65%"></div>
+                </div>
+              </div>
+
+              <div class="goal-card glass-card">
+                <div class="goal-card-header">
+                  <div class="goal-card-icon">🔥</div>
+                  <div class="goal-card-info">
+                    <div class="goal-card-name">30-Day Streak</div>
+                    <div class="goal-card-sub">12 days completed</div>
+                  </div>
+                  <div class="goal-card-pct" style="color:var(--color-warning)">40%</div>
+                </div>
+                <div class="progress-bar" style="margin-top:var(--space-2)">
+                  <div class="progress-bar-fill" style="width:40%;background:linear-gradient(135deg,#f59e0b,#ef4444)"></div>
+                </div>
+              </div>
+
+              <div class="goal-card glass-card">
+                <div class="goal-card-header">
+                  <div class="goal-card-icon">🧠</div>
+                  <div class="goal-card-info">
+                    <div class="goal-card-name">100 Sessions</div>
+                    <div class="goal-card-sub">24 sessions logged</div>
+                  </div>
+                  <div class="goal-card-pct" style="color:var(--color-success)">24%</div>
+                </div>
+                <div class="progress-bar" style="margin-top:var(--space-2)">
+                  <div class="progress-bar-fill" style="width:24%;background:linear-gradient(135deg,#10b981,#06b6d4)"></div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Blocked Sites -->
+          <div class="section animate-fade-in-up delay-3">
+            <div class="section-title flex justify-between" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:var(--space-3)">
+              <span>Blocked Distractions</span>
+              <button class="btn btn-ghost btn-sm" style="font-size:10px;padding:4px 8px;">Manage</button>
+            </div>
+            <div class="blocked-list glass-card">
+              <div class="blocked-item">
+                <div class="blocked-favicon" style="background:linear-gradient(135deg,#1877f2,#1565c0)">f</div>
+                <div class="blocked-name">facebook.com</div>
+                <div class="blocked-count">12 blocked</div>
+                <label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label>
+              </div>
+              <div class="blocked-item">
+                <div class="blocked-favicon" style="background:linear-gradient(135deg,#ff0050,#ff4081)">T</div>
+                <div class="blocked-name">tiktok.com</div>
+                <div class="blocked-count">8 blocked</div>
+                <label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label>
+              </div>
+              <div class="blocked-item">
+                <div class="blocked-favicon" style="background:linear-gradient(135deg,#ff0000,#cc0000)">▶</div>
+                <div class="blocked-name">youtube.com</div>
+                <div class="blocked-count">5 blocked</div>
+                <label class="toggle"><input type="checkbox"/><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div><!-- end content-grid -->
+
+    </main>
+
+  </div><!-- end app-shell -->
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

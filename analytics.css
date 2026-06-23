@@ -1,0 +1,332 @@
+/* ============================================
+   FocusFlow AI – Analytics Styles
+   ============================================ */
+
+/* ── KPI Row ── */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.kpi-card {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+
+.kpi-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpi-label {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.kpi-badge {
+  font-size: 10px;
+  font-weight: var(--weight-bold);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+
+.kpi-up {
+  background: var(--color-success-dim);
+  color: var(--color-success);
+}
+
+.kpi-down {
+  background: var(--color-danger-dim);
+  color: var(--color-danger);
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: var(--weight-extrabold);
+  color: var(--text-primary);
+  line-height: 1;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.kpi-unit {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  opacity: 0.6;
+}
+
+/* Sparkline */
+.kpi-sparkline {
+  height: 36px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  margin-top: var(--space-1);
+}
+
+.spark-bar {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: var(--gradient-primary);
+  opacity: 0.5;
+  transition: opacity var(--transition-fast), height var(--transition-base);
+  min-height: 4px;
+}
+
+.spark-bar:hover {
+  opacity: 1;
+}
+
+/* ── Charts Grid ── */
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.chart-card {
+  padding: var(--space-5);
+}
+
+.chart-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: var(--space-5);
+}
+
+.chart-title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+}
+
+.chart-sub {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  margin-top: 3px;
+}
+
+.chart-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}
+
+.chart-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Bar Chart ── */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 140px;
+}
+
+.bar-group {
+  flex: 1;
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 100%;
+}
+
+.bar {
+  flex: 1;
+  border-radius: 5px 5px 0 0;
+  transition: all var(--transition-base);
+  cursor: pointer;
+  position: relative;
+}
+
+.bar-current {
+  background: var(--gradient-primary);
+  box-shadow: 0 -2px 12px rgba(124, 58, 237, 0.25);
+}
+
+.bar-prev {
+  background: rgba(255,255,255,0.1);
+}
+
+.bar:hover {
+  filter: brightness(1.2);
+  transform: scaleY(1.02);
+  transform-origin: bottom;
+}
+
+.bar-chart-days {
+  display: flex;
+  gap: 8px;
+  margin-top: var(--space-2);
+}
+
+.bar-chart-days span {
+  flex: 1;
+  text-align: center;
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  font-weight: var(--weight-medium);
+}
+
+/* ── Donut Chart ── */
+.donut-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.donut-chart {
+  width: 160px;
+  height: 160px;
+  flex-shrink: 0;
+}
+
+.donut-seg {
+  transition: stroke-dashoffset 1s ease, opacity var(--transition-base);
+  cursor: pointer;
+}
+
+.donut-seg:hover {
+  opacity: 0.8;
+  filter: brightness(1.15);
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+}
+
+.donut-legend-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.donut-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.donut-label {
+  flex: 1;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  font-weight: var(--weight-medium);
+}
+
+.donut-pct {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--text-primary);
+}
+
+/* ── Focus Quality Grid ── */
+.quality-card {
+  padding: var(--space-5);
+}
+
+.quality-grid {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 64px;
+  margin-bottom: var(--space-2);
+}
+
+.quality-bar {
+  flex: 1;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.quality-bar:hover {
+  filter: brightness(1.25);
+  transform: scaleY(1.05);
+  transform-origin: bottom;
+}
+
+.quality-labels {
+  display: flex;
+  gap: 4px;
+}
+
+.quality-label {
+  flex: 1;
+  text-align: center;
+  font-size: 9px;
+  color: var(--text-muted);
+  font-weight: var(--weight-medium);
+}
+
+/* ── Insights ── */
+.insights-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.insight-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  cursor: pointer;
+}
+
+.insight-icon {
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.insight-content {}
+
+.insight-title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.insight-desc {
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+  line-height: var(--leading-relaxed);
+}
+
+.insight-desc strong {
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+}

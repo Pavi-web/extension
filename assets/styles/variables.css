@@ -1,0 +1,95 @@
+/* ============================================================
+   FocusFlow AI v2 – Design Tokens
+   Futuristic · Immersive · Handcrafted
+   ============================================================ */
+
+:root {
+  /* ── Core Background ── */
+  --bg-void:      #0B1020;
+  --bg-deep:      #0D1228;
+  --bg-surface:   #111830;
+  --bg-elevated:  #161E38;
+  --bg-glass:     rgba(13, 18, 40, 0.65);
+  --bg-glass-light: rgba(255, 255, 255, 0.04);
+
+  /* ── Brand Spectrum ── */
+  --purple-900: #1a0533;
+  --purple-700: #5b21b6;
+  --purple-500: #8b5cf6;
+  --purple-400: #a78bfa;
+  --purple-300: #c4b5fd;
+  --purple-glow: rgba(139, 92, 246, 0.4);
+
+  --blue-700:   #1d4ed8;
+  --blue-500:   #3b82f6;
+  --blue-400:   #60a5fa;
+  --blue-300:   #93c5fd;
+  --blue-glow:  rgba(59, 130, 246, 0.4);
+
+  --cyan-500:   #06b6d4;
+  --cyan-400:   #22d3ee;
+  --cyan-300:   #67e8f9;
+  --cyan-glow:  rgba(6, 182, 212, 0.4);
+
+  --mint-500:   #10b981;
+  --mint-400:   #34d399;
+  --mint-glow:  rgba(16, 185, 129, 0.4);
+
+  --amber-500:  #f59e0b;
+  --rose-500:   #f43f5e;
+
+  /* ── Gradients ── */
+  --grad-primary:     linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #06b6d4 100%);
+  --grad-primary-r:   linear-gradient(315deg, #8b5cf6 0%, #3b82f6 50%, #06b6d4 100%);
+  --grad-orb:         radial-gradient(ellipse at 40% 40%, #8b5cf6 0%, #3b82f6 40%, #06b6d4 75%, transparent 100%);
+  --grad-purple-blue: linear-gradient(135deg, #8b5cf6, #3b82f6);
+  --grad-blue-cyan:   linear-gradient(135deg, #3b82f6, #06b6d4);
+  --grad-cyan-mint:   linear-gradient(135deg, #06b6d4, #10b981);
+  --grad-warm:        linear-gradient(135deg, #f59e0b, #f43f5e);
+  --grad-surface:     linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.01) 100%);
+  --grad-shield:      radial-gradient(ellipse at 50% 50%, #1a0533 0%, #0B1020 60%, #0D1228 100%);
+
+  /* ── Text ── */
+  --text-100: rgba(255, 255, 255, 0.96);
+  --text-200: rgba(255, 255, 255, 0.75);
+  --text-300: rgba(255, 255, 255, 0.50);
+  --text-400: rgba(255, 255, 255, 0.30);
+  --text-500: rgba(255, 255, 255, 0.15);
+
+  /* ── Borders ── */
+  --border-1: rgba(255, 255, 255, 0.05);
+  --border-2: rgba(255, 255, 255, 0.09);
+  --border-3: rgba(255, 255, 255, 0.16);
+  --border-purple: rgba(139, 92, 246, 0.35);
+  --border-blue:   rgba(59, 130, 246, 0.35);
+  --border-cyan:   rgba(6, 182, 212, 0.35);
+
+  /* ── Shadows ── */
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md:  0 4px 24px rgba(0,0,0,0.5);
+  --shadow-lg:  0 8px 48px rgba(0,0,0,0.6);
+  --shadow-xl:  0 16px 64px rgba(0,0,0,0.7);
+  --glow-purple: 0 0 20px rgba(139,92,246,0.5), 0 0 60px rgba(139,92,246,0.2);
+  --glow-blue:   0 0 20px rgba(59,130,246,0.5),  0 0 60px rgba(59,130,246,0.2);
+  --glow-cyan:   0 0 20px rgba(6,182,212,0.5),   0 0 60px rgba(6,182,212,0.2);
+  --glow-orb:    0 0 60px rgba(139,92,246,0.6), 0 0 120px rgba(59,130,246,0.3), 0 0 200px rgba(6,182,212,0.15);
+
+  /* ── Spacing ── */
+  --s1: 4px;   --s2: 8px;   --s3: 12px;  --s4: 16px;
+  --s5: 20px;  --s6: 24px;  --s8: 32px;  --s10: 40px;
+  --s12: 48px; --s16: 64px;
+
+  /* ── Radius ── */
+  --r-sm: 8px; --r-md: 14px; --r-lg: 20px; --r-xl: 28px; --r-full: 9999px;
+
+  /* ── Typography ── */
+  --font: 'Inter', -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+
+  /* ── Transitions ── */
+  --t-fast:   120ms cubic-bezier(0.4,0,0.2,1);
+  --t-base:   220ms cubic-bezier(0.4,0,0.2,1);
+  --t-slow:   380ms cubic-bezier(0.4,0,0.2,1);
+  --t-spring: 500ms cubic-bezier(0.34,1.56,0.64,1);
+  --t-bounce: 600ms cubic-bezier(0.68,-0.55,0.27,1.55);
+}

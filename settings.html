@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings – FocusFlow AI</title>
+  <link rel="stylesheet" href="assets/styles/variables.css" />
+  <link rel="stylesheet" href="assets/styles/base.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+
+  <div class="orb orb-purple" style="top:-100px; left:-100px;"></div>
+  <div class="orb orb-blue"   style="bottom:-80px; right:-80px;"></div>
+
+  <div class="app-shell">
+
+    <!-- ── Sidebar ── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="logo-label">FocusFlow<span class="text-accent"> AI</span></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/>
+            <rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="analytics.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Analytics
+        </a>
+        <a href="settings.html" class="sidebar-link active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Settings
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-profile">
+          <div class="avatar avatar-online">AK</div>
+          <div class="sidebar-profile-info">
+            <div style="font-size:var(--text-sm);font-weight:var(--weight-semibold)">Alex Kim</div>
+            <div style="font-size:var(--text-xs);color:var(--text-tertiary)">Pro Student</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main ── -->
+    <main class="main-content">
+
+      <div class="page-header animate-fade-in-up">
+        <div>
+          <h1 class="page-title">Settings</h1>
+          <p class="page-subtitle">Customize your FocusFlow experience</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="save-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+          </svg>
+          Save Changes
+        </button>
+      </div>
+
+      <div class="settings-grid">
+
+        <!-- ── Left Column ── -->
+        <div class="settings-col">
+
+          <!-- Profile -->
+          <div class="settings-section glass-card animate-fade-in-up delay-1">
+            <div class="settings-section-header">
+              <div class="settings-section-icon" style="background:var(--color-purple-dim);color:var(--color-purple-light);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <div class="settings-section-title">Profile</div>
+                <div class="settings-section-sub">Your personal information</div>
+              </div>
+            </div>
+            <div class="settings-fields">
+              <div class="profile-avatar-row">
+                <div class="avatar avatar-lg avatar-online">AK</div>
+                <div>
+                  <div style="font-size:var(--text-sm);font-weight:var(--weight-semibold);margin-bottom:6px">Profile Photo</div>
+                  <button class="btn btn-secondary btn-sm">Upload Photo</button>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label">First Name</label>
+                  <input class="input" type="text" value="Alex" id="first-name" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Last Name</label>
+                  <input class="input" type="text" value="Kim" id="last-name" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Email Address</label>
+                <input class="input" type="email" value="alex.kim@university.edu" id="email" />
+              </div>
+              <div class="field-group">
+                <label class="field-label">University / School</label>
+                <input class="input" type="text" value="MIT" id="university" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Focus Sessions -->
+          <div class="settings-section glass-card animate-fade-in-up delay-2">
+            <div class="settings-section-header">
+              <div class="settings-section-icon" style="background:var(--color-success-dim);color:var(--color-success);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="settings-section-title">Focus Sessions</div>
+                <div class="settings-section-sub">Pomodoro & session preferences</div>
+              </div>
+            </div>
+            <div class="settings-fields">
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label">Focus Duration</label>
+                  <div class="input-suffix-wrap">
+                    <input class="input" type="number" value="25" min="5" max="120" id="focus-duration" />
+                    <span class="input-suffix">min</span>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Short Break</label>
+                  <div class="input-suffix-wrap">
+                    <input class="input" type="number" value="5" min="1" max="30" id="short-break" />
+                    <span class="input-suffix">min</span>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field-group">
+                  <label class="field-label">Long Break</label>
+                  <div class="input-suffix-wrap">
+                    <input class="input" type="number" value="15" min="5" max="60" id="long-break" />
+                    <span class="input-suffix">min</span>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Sessions until Long Break</label>
+                  <input class="input" type="number" value="4" min="2" max="10" id="sessions-before-long" />
+                </div>
+              </div>
+
+              <!-- Timer style picker -->
+              <div class="field-group">
+                <label class="field-label">Timer Style</label>
+                <div class="timer-style-picker">
+                  <button class="timer-style-btn active" data-style="pomodoro" id="style-pomodoro">🍅 Pomodoro</button>
+                  <button class="timer-style-btn" data-style="flow" id="style-flow">🌊 Flow</button>
+                  <button class="timer-style-btn" data-style="custom" id="style-custom">⚙️ Custom</button>
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Auto-start sessions</div>
+                  <div class="toggle-sub">Automatically start next session after break</div>
+                </div>
+                <label class="toggle"><input type="checkbox" id="auto-start"/><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Sound notifications</div>
+                  <div class="toggle-sub">Play chime when session ends</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked id="sound-notif"/><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ── Right Column ── -->
+        <div class="settings-col">
+
+          <!-- Blocking -->
+          <div class="settings-section glass-card animate-fade-in-up delay-1">
+            <div class="settings-section-header">
+              <div class="settings-section-icon" style="background:var(--color-danger-dim);color:var(--color-danger);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+              </div>
+              <div>
+                <div class="settings-section-title">Website Blocking</div>
+                <div class="settings-section-sub">Manage distracting sites</div>
+              </div>
+            </div>
+            <div class="settings-fields">
+              <div class="block-mode-row">
+                <div class="block-mode-btn active" data-mode="session" id="mode-session">
+                  <div class="block-mode-icon">🎯</div>
+                  <div class="block-mode-label">During Sessions</div>
+                </div>
+                <div class="block-mode-btn" data-mode="always" id="mode-always">
+                  <div class="block-mode-icon">🔒</div>
+                  <div class="block-mode-label">Always Block</div>
+                </div>
+                <div class="block-mode-btn" data-mode="schedule" id="mode-schedule">
+                  <div class="block-mode-icon">📅</div>
+                  <div class="block-mode-label">On Schedule</div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">Add Website</label>
+                <div class="add-site-row">
+                  <input class="input" type="text" placeholder="e.g. twitter.com" id="add-site-input" />
+                  <button class="btn btn-primary btn-sm" id="add-site-btn">Add</button>
+                </div>
+              </div>
+
+              <div class="blocked-sites-list" id="blocked-sites-list">
+                <div class="blocked-site-tag">
+                  <span>facebook.com</span>
+                  <button class="remove-site" aria-label="Remove facebook.com">×</button>
+                </div>
+                <div class="blocked-site-tag">
+                  <span>tiktok.com</span>
+                  <button class="remove-site" aria-label="Remove tiktok.com">×</button>
+                </div>
+                <div class="blocked-site-tag">
+                  <span>instagram.com</span>
+                  <button class="remove-site" aria-label="Remove instagram.com">×</button>
+                </div>
+              </div>
+
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Strict mode</div>
+                  <div class="toggle-sub">Prevent disabling during active sessions</div>
+                </div>
+                <label class="toggle"><input type="checkbox" id="strict-mode"/><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Notifications -->
+          <div class="settings-section glass-card animate-fade-in-up delay-2">
+            <div class="settings-section-header">
+              <div class="settings-section-icon" style="background:var(--color-info-dim);color:var(--color-blue-light);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </div>
+              <div>
+                <div class="settings-section-title">Notifications</div>
+                <div class="settings-section-sub">Reminders & alerts</div>
+              </div>
+            </div>
+            <div class="settings-fields">
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Session reminders</div>
+                  <div class="toggle-sub">Get notified before your scheduled sessions</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked id="session-remind"/><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Break reminders</div>
+                  <div class="toggle-sub">Remind you to take breaks</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked id="break-remind"/><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Daily summary</div>
+                  <div class="toggle-sub">End-of-day focus summary report</div>
+                </div>
+                <label class="toggle"><input type="checkbox" id="daily-summary"/><span class="toggle-slider"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Streak alerts</div>
+                  <div class="toggle-sub">Alert when your streak is at risk</div>
+                </div>
+                <label class="toggle"><input type="checkbox" checked id="streak-alerts"/><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Appearance -->
+          <div class="settings-section glass-card animate-fade-in-up delay-3">
+            <div class="settings-section-header">
+              <div class="settings-section-icon" style="background:rgba(168,85,247,0.15);color:#a855f7;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+              </div>
+              <div>
+                <div class="settings-section-title">Appearance</div>
+                <div class="settings-section-sub">Theme & visual preferences</div>
+              </div>
+            </div>
+            <div class="settings-fields">
+              <div class="field-group">
+                <label class="field-label">Theme</label>
+                <div class="theme-picker">
+                  <div class="theme-btn active" data-theme="dark" id="theme-dark">
+                    <div class="theme-preview dark-preview"></div>
+                    <span>Dark</span>
+                  </div>
+                  <div class="theme-btn" data-theme="light" id="theme-light">
+                    <div class="theme-preview light-preview"></div>
+                    <span>Light</span>
+                  </div>
+                  <div class="theme-btn" data-theme="amoled" id="theme-amoled">
+                    <div class="theme-preview amoled-preview"></div>
+                    <span>AMOLED</span>
+                  </div>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Accent Color</label>
+                <div class="accent-picker">
+                  <div class="accent-swatch active" style="background:#7c3aed" data-color="purple"></div>
+                  <div class="accent-swatch" style="background:#2563eb" data-color="blue"></div>
+                  <div class="accent-swatch" style="background:#0ea5e9" data-color="cyan"></div>
+                  <div class="accent-swatch" style="background:#10b981" data-color="emerald"></div>
+                  <div class="accent-swatch" style="background:#f59e0b" data-color="amber"></div>
+                  <div class="accent-swatch" style="background:#ef4444" data-color="rose"></div>
+                </div>
+              </div>
+              <div class="toggle-row">
+                <div class="toggle-info">
+                  <div class="toggle-title">Reduce motion</div>
+                  <div class="toggle-sub">Minimize animations for accessibility</div>
+                </div>
+                <label class="toggle"><input type="checkbox" id="reduce-motion"/><span class="toggle-slider"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danger Zone -->
+          <div class="settings-section danger-zone glass-card animate-fade-in-up delay-4">
+            <div class="settings-section-title" style="color:var(--color-danger);margin-bottom:var(--space-3)">Danger Zone</div>
+            <div class="danger-actions">
+              <button class="btn btn-danger btn-sm w-full" id="reset-data-btn">Reset All Data</button>
+              <button class="btn btn-danger btn-sm w-full" id="clear-stats-btn">Clear Statistics</button>
+            </div>
+          </div>
+
+        </div>
+
+      </div><!-- end settings-grid -->
+    </main>
+
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

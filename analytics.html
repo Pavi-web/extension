@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics – FocusFlow AI</title>
+  <link rel="stylesheet" href="assets/styles/variables.css" />
+  <link rel="stylesheet" href="assets/styles/base.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="analytics.css" />
+</head>
+<body>
+
+  <div class="orb orb-purple" style="top:-100px; left:-100px;"></div>
+  <div class="orb orb-blue"   style="bottom:-80px; right:-80px;"></div>
+
+  <div class="app-shell">
+
+    <!-- ── Sidebar (shared) ── -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <span class="logo-label">FocusFlow<span class="text-accent"> AI</span></span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/>
+            <rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="analytics.html" class="sidebar-link active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          Analytics
+        </a>
+        <a href="settings.html" class="sidebar-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          Settings
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="sidebar-profile">
+          <div class="avatar avatar-online">AK</div>
+          <div class="sidebar-profile-info">
+            <div style="font-size:var(--text-sm);font-weight:var(--weight-semibold)">Alex Kim</div>
+            <div style="font-size:var(--text-xs);color:var(--text-tertiary)">Pro Student</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main ── -->
+    <main class="main-content">
+
+      <div class="page-header animate-fade-in-up">
+        <div>
+          <h1 class="page-title">Analytics</h1>
+          <p class="page-subtitle">Insights into your study performance</p>
+        </div>
+        <div class="flex gap-3 items-center">
+          <div class="nav-tabs" style="width:auto">
+            <button class="nav-tab active" data-range="week">Week</button>
+            <button class="nav-tab" data-range="month">Month</button>
+            <button class="nav-tab" data-range="all">All Time</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── KPI Row ── -->
+      <div class="kpi-row animate-fade-in-up delay-1">
+        <div class="kpi-card glass-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Total Hours</span>
+            <span class="kpi-badge kpi-up">↑ 18%</span>
+          </div>
+          <div class="kpi-value">24<span class="kpi-unit">h</span></div>
+          <div class="kpi-sparkline" id="spark-hours"></div>
+        </div>
+        <div class="kpi-card glass-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Avg. Session</span>
+            <span class="kpi-badge kpi-up">↑ 5 min</span>
+          </div>
+          <div class="kpi-value">38<span class="kpi-unit">min</span></div>
+          <div class="kpi-sparkline" id="spark-session"></div>
+        </div>
+        <div class="kpi-card glass-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Focus Score</span>
+            <span class="kpi-badge kpi-up">↑ 5%</span>
+          </div>
+          <div class="kpi-value">92<span class="kpi-unit">%</span></div>
+          <div class="kpi-sparkline" id="spark-score"></div>
+        </div>
+        <div class="kpi-card glass-card">
+          <div class="kpi-header">
+            <span class="kpi-label">Distractions</span>
+            <span class="kpi-badge kpi-down">↓ 23%</span>
+          </div>
+          <div class="kpi-value">8<span class="kpi-unit">x</span></div>
+          <div class="kpi-sparkline" id="spark-dist"></div>
+        </div>
+      </div>
+
+      <!-- ── Charts Row ── -->
+      <div class="charts-grid animate-fade-in-up delay-2">
+
+        <!-- Focus Hours Bar Chart -->
+        <div class="chart-card glass-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Daily Focus Hours</div>
+              <div class="chart-sub">This week vs last week</div>
+            </div>
+            <div class="chart-legend">
+              <span class="chart-legend-dot" style="background:var(--color-purple-light)"></span>
+              <span>This week</span>
+              <span class="chart-legend-dot" style="background:rgba(255,255,255,0.15);margin-left:8px"></span>
+              <span>Last week</span>
+            </div>
+          </div>
+          <div class="bar-chart" id="bar-chart">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="bar-chart-days">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+        </div>
+
+        <!-- Subject Breakdown -->
+        <div class="chart-card glass-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Subject Breakdown</div>
+              <div class="chart-sub">Time allocation this week</div>
+            </div>
+          </div>
+          <div class="donut-wrapper">
+            <svg class="donut-chart" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" id="donut-chart">
+              <defs>
+                <linearGradient id="d1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#6366f1"/>
+                </linearGradient>
+                <linearGradient id="d2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#0ea5e9"/>
+                </linearGradient>
+                <linearGradient id="d3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#06b6d4"/>
+                </linearGradient>
+                <linearGradient id="d4" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ef4444"/>
+                </linearGradient>
+              </defs>
+              <!-- Segments (stroke-dasharray trick) r=60, circumference=376.99 -->
+              <circle cx="80" cy="80" r="60" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="24"/>
+              <!-- CS 35% = 131.95 -->
+              <circle class="donut-seg" cx="80" cy="80" r="60" fill="none" stroke="url(#d1)" stroke-width="24"
+                stroke-dasharray="131.95 245.04" stroke-dashoffset="0" transform="rotate(-90 80 80)"/>
+              <!-- Math 25% = 94.25 -->
+              <circle class="donut-seg" cx="80" cy="80" r="60" fill="none" stroke="url(#d2)" stroke-width="24"
+                stroke-dasharray="94.25 282.74" stroke-dashoffset="-131.95" transform="rotate(-90 80 80)"/>
+              <!-- Physics 22% = 82.94 -->
+              <circle class="donut-seg" cx="80" cy="80" r="60" fill="none" stroke="url(#d3)" stroke-width="24"
+                stroke-dasharray="82.94 294.05" stroke-dashoffset="-226.20" transform="rotate(-90 80 80)"/>
+              <!-- Chemistry 18% = 67.85 -->
+              <circle class="donut-seg" cx="80" cy="80" r="60" fill="none" stroke="url(#d4)" stroke-width="24"
+                stroke-dasharray="67.85 309.14" stroke-dashoffset="-309.14" transform="rotate(-90 80 80)"/>
+              <!-- Center -->
+              <text x="80" y="74" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="18" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">24h</text>
+              <text x="80" y="92" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="10" font-family="Inter, sans-serif">Total</text>
+            </svg>
+            <div class="donut-legend">
+              <div class="donut-legend-item"><span class="donut-dot" style="background:var(--color-purple-light)"></span><span class="donut-label">CS301</span><span class="donut-pct">35%</span></div>
+              <div class="donut-legend-item"><span class="donut-dot" style="background:#2563eb"></span><span class="donut-label">Maths</span><span class="donut-pct">25%</span></div>
+              <div class="donut-legend-item"><span class="donut-dot" style="background:#10b981"></span><span class="donut-label">Physics</span><span class="donut-pct">22%</span></div>
+              <div class="donut-legend-item"><span class="donut-dot" style="background:#f59e0b"></span><span class="donut-label">Chemistry</span><span class="donut-pct">18%</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── Focus Quality ── -->
+      <div class="section animate-fade-in-up delay-3">
+        <div class="section-title">Hourly Focus Quality – Today</div>
+        <div class="glass-card quality-card">
+          <div class="quality-grid" id="quality-grid">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="quality-labels" id="quality-labels"></div>
+        </div>
+      </div>
+
+      <!-- ── Insights Row ── -->
+      <div class="insights-row animate-fade-in-up delay-4">
+        <div class="insight-card glass-card">
+          <div class="insight-icon">🌙</div>
+          <div class="insight-content">
+            <div class="insight-title">Peak Focus Time</div>
+            <div class="insight-desc">You perform best between <strong>9–11 AM</strong>. Schedule deep work here!</div>
+          </div>
+        </div>
+        <div class="insight-card glass-card">
+          <div class="insight-icon">⚡</div>
+          <div class="insight-content">
+            <div class="insight-title">Best Session Length</div>
+            <div class="insight-desc">Your sweet spot is <strong>45–50 min</strong> sessions with 10-min breaks.</div>
+          </div>
+        </div>
+        <div class="insight-card glass-card">
+          <div class="insight-icon">📈</div>
+          <div class="insight-content">
+            <div class="insight-title">Trend This Week</div>
+            <div class="insight-desc">You're <strong>18% more productive</strong> than last week. Keep it up!</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="analytics.js"></script>
+</body>
+</html>
